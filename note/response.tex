@@ -1,0 +1,174 @@
+\section{Changing the Fourier coefficients}\label{sec:response}
+For a vector \(z=(z_i)_{i\in E}\) put
+\(\|z\|_W=\max_{i\in E}W_i|z_i|\), and call it symmetric if
+\(z_{\bar i}=\overline{z_i}\). Write \(\Phi_L(h)\) for the vector of
+coefficients of the law with blocks \(h=(h_n)_{n\ge1}\).
+\begin{proposition}\label{prop:response}
+There are absolute constants \(\beta>0,\ C<\infty\) such that for all
+sufficiently large \(a\), all finite symmetric nonempty \(E\), all
+\(L\ge1+\max_{i\in E} n_i\), and every symmetric target \(z\) with
+\(\|z\|_W\le R=\beta r\), one can choose \(h\) satisfying
+\eqref{eq:small} with
+\begin{equation}\label{eq:response}
+ \|\Phi_L(h)-\Phi_L^0-z\|_W\le C r^{15/16}R .
+\end{equation}
+\end{proposition}
+
+\subsection{An exact expansion}
+Fix the observed index \(t\in E\) and write \(\lambda=\lambda_t\),
+\(\mu=\mu_t\). Group the partitions containing a long block by its
+first occurrence, as in Figure~\ref{fig:blocks}. Let \(u\) be the
+prefix of \(p\) singletons, and \(b_1,b_2\) the two ends of that block.
+Let \(y=f_{b_1}(x_p)\). Working backwards gives affine functions of
+\(y\), starting from
+\[
+ x_p=(d(b_1-1/2)-y)/q,\qquad
+ x_{j-1}=(d(u_j-1/2)-x_j)/q\quad(1\le j\le p).
+\]
+Let \(z_b^*(y)=f_b(f_1^{\,n-1}(y))\), using the \((n-1)\)-fold
+iterate of \(f_1\), and \(D=L-p-n-1\).
+Define
+\begin{align*}
+ P_{p,u,b_1}(y)&=q^{-p}\frac{v(x_0)}{v(x_p)}
+      \prod_{j=1}^p p_{u_j}(x_{j-1}),\\
+ V_{p,n}(y)&=\sum_{b=0,1}(-1)^b
+   \ee(\mu(1-r)r^{p+n}b)\,B_D(z_b^*(y);\mu r^{p+n+1}),\\
+ M_{p,n,u,b_1}&=T_p(u)+(1-r)
+       \left(r^p b_1+\sum_{j=p+1}^{p+n-1}r^j\right).
+\end{align*}
+The first expression is used only on \(I\), where \(|x_p|\le2\).
+Then \(\Phi_{L,t}(h)-\Phi_{L,t}^0\) equals
+\begin{equation}\label{eq:expand}
+ \sum_{\substack{p+n+1\le L\\ |u|=p,\ b_1=0,1}}
+ (-1)^{b_1}\ee(\lambda x_0(0)+\mu M_{p,n,u,b_1})
+ \int_I h_n(y)P_{p,u,b_1}(y)V_{p,n}(y)
+         \ee(\lambda(-q)^{-p-1}y)\dd y ,
+\end{equation}
+with \(p\ge0,\ n\ge1\). Indeed the Jacobian \(q^{-p-1}\) and the
+factor \(q/v(x_p)\) give the displayed prefix weight. Summing over
+partitions of the remaining word and over the last bit gives
+\(V_{p,n}\). The partition into singletons alone supplied
+\(\Phi_{L,t}^0\).
+\input{figures/blocks}
+
+When \(p=0\), \(P_{0,u,b_1}=1\). Summing over \(b_1\) gives
+\begin{equation}\label{eq:first}
+ \sum_{n<L} A_{t,n}\int_I h_n(y)\ee(-\zeta_t y)V_{0,n}(y)\dd y,
+\end{equation}
+where the first and last digits give the respective factors in
+\begin{align*}
+ A_{t,n}
+ &=\ee\left(-\lambda s/2+\mu(1-r)\sum_{j=1}^{n-1}r^j\right)
+       (1-\ee(\theta_t)),\\
+ D_{t,n}&=A_{t,n}\big(1-\ee(\mu(1-r)r^n)\big).
+\end{align*}
+By \eqref{eq:tail} and the small-phase chord bound in
+\eqref{eq:scale}, for \(n=n_t\) we have
+\begin{equation}\label{eq:diagonal}
+ |D_{t,n}|^{-1}\ll m_t^2\alpha^n,\qquad
+ \left|\frac{A_{t,n}V_{0,n}(0)}{D_{t,n}}-1\right|\ll r .
+\end{equation}
+Indeed the last chord is at least \(4|\mu|(1-r)r^n\), the first is
+bounded below by \eqref{eq:chord}, and the tail error before multiplying
+by \(A_{t,n}\) is \(O(|\mu|r^{n+1})\).
+
+\subsection{Choice of the blocks}
+Set
+\begin{equation}\label{eq:choose}
+ h_n(y)=\sum_{\substack{i\in E\\n_i=n}}
+                \frac{z_i}{D_{i,n}}J_i(y).
+\end{equation}
+The terms are paired by conjugation, so these functions are real.
+Take \(a\) large enough that \(A\ge\log C_0\). Then
+\(C_0^{n_i}\alpha^{n_i}\le C_0\alpha\exp(2s_i)\).
+Equations~\eqref{eq:length}--\eqref{eq:cost} and
+\eqref{eq:diagonal} therefore give
+\[
+ \sum_n C_0^n\norm{h_n}{H_+}
+ \ll \alpha R \sum_{i\in E}m_i^2 G_i \exp(-2s_i)
+ \ll \beta .
+\]
+Choose \(\beta>0\) small enough for \eqref{eq:small}. This calculation
+uses the bound for \(D_{i,n_i}\) alone, which is independent of the
+perturbed laws. Hence the use of \eqref{eq:tail} in the second part of
+\eqref{eq:diagonal} is justified for the functions just chosen.
+
+In \eqref{eq:first}, replace \(V_{0,n}(y)\) by \(V_{0,n}(0)\).
+By \eqref{eq:inter} this part is exactly
+\(z_t A_{t,n_t} V_{0,n_t}(0)/D_{t,n_t}\). All the assigned lengths
+are present by the assumption on \(L\). Thus the weighted error from
+this part is \(O(rR)\). We now bound the discarded variation and the
+terms with nonempty prefixes.
+
+\subsection{Control of the remaining integrals}
+Let \(S_p=Hq^{-p-1}\). On \(I\), the affine substitutions in
+\(P_{p,u,b_1}\) have slopes of modulus at most \(q^{-p-1}\). Therefore
+\(\norm{P_{p,u,b_1}}{S_p,I}\le C_6^{p+1}\).
+The slope of \(z_b^*\) has modulus \(q^n\). Since \(qH_T\le H\), the
+tail terms \(B_D(z_b^*(\cdot);\mu r^{p+n+1})-1\) have norm
+\(O(|\mu|r^{p+n+1})\) at scale \(Hq^{n-1}\). Thus
+\begin{align}
+ \norm{V_{p,n}}{S_p,I}&\ll m_t r^{p+n},\label{eq:vbound}\\
+ \norm{V_{0,n}-V_{0,n}(0)}{S_0,I}&\ll q^{n-1}m_t r^{n+1}.
+ \label{eq:center}
+\end{align}
+For \eqref{eq:vbound} take the difference of the two final phases
+after replacing both tails by one. For \eqref{eq:center} that
+constant cancels. Each positive-order term gains at least the ratio
+\(Hq^{n-1}/S_0\) on increasing the scale. The zeroth order difference
+is bounded by the first derivative on \(I\), costing at most a fixed
+factor times \(q^{n-1}\).
+
+After substituting \eqref{eq:choose}, the oscillation in the term
+from \(i\) has frequency
+\[
+ \omega=\lambda_i/q+\lambda_t(-q)^{-p-1},\qquad
+ |\omega|/S_p=\Delta/H,\qquad
+ \Delta=|\lambda_t-(-q)^p\lambda_i|.
+\]
+Apply \eqref{eq:gevrey} at scale \(S_p\) with \(\rho=63/64\) to
+the product of \(g_i\) and the remaining factors on \(I\), extended
+by zero. This is smooth since \(g_i\) is supported strictly inside
+\(I\). As \(2\rho\sqrt{2/7}>33/32\), we obtain decay
+\(\exp(-(33/32)\tau\sqrt\Delta)\).
+Using \eqref{eq:diagonal} to cancel \(r^{n_i}\), a single error
+term in \eqref{eq:expand}, including the target coefficient and
+the weight \(W_t\), is bounded by
+\begin{equation}\label{eq:raw}
+ C_7^{p+1} R\,m_i^2 G_i\,r^{\max(1,p)}
+  \frac{W_t}{W_i}m_t\exp(-(33/32)\tau\sqrt\Delta)\,b_{p,i},
+ \qquad
+ b_{p,i}=\begin{cases}q^{n_i-1}&p=0,\\1&p>0.\end{cases}
+\end{equation}
+
+To estimate the last factors use \(m_t\le q^p m_i+\Delta\). Then
+\[
+ \frac{W_t}{W_i} m_t\exp(-(33/32)\tau\sqrt\Delta)
+ \le (m_i+\Delta)\exp(-\tau\sqrt\Delta/32)
+       \exp(-(1-q^{p/2})\tau\sqrt{m_i}).
+\]
+The first product on the right is \(O(m_i)\).
+When \(p\ge1\), the last exponential is at most \(\exp(-16s_i)\)
+because \(\sqrt q<7/8\). When \(p=0\), the prefactor
+\(q^{n_i-1}\) is at most \(q^{-1}\exp(-s_i/(4A))\), since
+\(-\log q>1/4\). In either case the last factors of \eqref{eq:raw},
+starting with \(W_t/W_i\), are \(O(m_i\exp(-s_i/(4A)))\).
+This second source of decay also covers exact coincidence
+\(\Delta=0\).
+
+By \eqref{eq:cost} and completion of the square,
+\[
+ m_i^3G_i\exp(-s_i/(4A))
+ \le U m_i^{-2}\exp(\sqrt{s_i}/4-s_i/(4A))
+ \le U m_i^{-2}\exp(A/16).
+\]
+There are at most \(2^{p+1}\) choices of prefix and first bit, and
+only one length \(n_i\) for a given \(i\).
+Summing \eqref{eq:raw} first in \(i\) and then in \(p\) now costs
+\[
+ O\left(Rr^{-1/16}\left(r+\sum_{p\ge1}(2C_7r)^p\right)\right)
+   =O(Rr^{15/16}).
+\]
+Together with the constant part of \eqref{eq:first} this proves
+Proposition~\ref{prop:response}. All increases of the lower bound
+on \(a\) have been independent of \(E,L,z\).

@@ -1,0 +1,60 @@
+% Compile twice with a standard LaTeX engine or once with Tectonic.
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=31mm,top=29mm,bottom=31mm]{geometry}
+\usepackage{amsmath,amsthm,amssymb,mathtools,booktabs,microtype}
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\hypersetup{pdftitle={Uniform distribution on Cantor sets in quadratic Pisot bases}}
+\setlength{\emergencystretch}{1.5em}
+\setlength{\parindent}{1.3em}
+\setlength{\parskip}{0pt}
+\allowdisplaybreaks[2]
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\calI}{\mathcal I}
+\newcommand{\calE}{\mathcal E}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\wt}{\widetilde}
+\newcommand{\norm}[2]{\lVert #1\rVert_{#2}}
+\DeclareMathOperator{\supp}{supp}
+\title{\bfseries Uniform distribution on Cantor sets\\ in quadratic Pisot bases}
+\author{\small Research note \quad 27 December 2026}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-1.9em}
+\begin{abstract}
+For every sufficiently large positive solution of \(a^2-2b^2=1\), let
+\(\alpha\) be the positive root of \(X^2-aX-b\).
+We prove that the two-branch Cantor set with contraction
+\(1/\alpha\) contains a point \(\xi\) for which
+\((\xi\alpha^n)_{n\ge1}\) is uniformly distributed modulo one.
+This gives counterexamples to the universal assertion in Bugeaud's
+Problem~10.61.
+The construction perturbs
+joint digit probabilities by signed weights on words with two free ends.
+The length of each such word depends on the frequency it corrects.
+Estimates uniform in the size of the frequency set allow the base to
+remain fixed throughout the construction of one infinite digit sequence.
+\end{abstract}
+\input{intro}
+\input{states}
+\input{seed}
+\input{interpolation}
+\input{blocks}
+\input{response}
+\input{orbit}
+\appendix
+\input{formal}
+\input{disclosure}
+\clearpage
+\input{refs}
+\end{document}

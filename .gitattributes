@@ -1,0 +1,9 @@
+/EVIDENCE-v*.json text eol=lf
+/manuscripts/*.md -text
+/lean/** -text
+*.pdf binary
+*.py text eol=lf
+*.tex text eol=lf
+*.txt text eol=lf
+/statement.txt -text
+/LICENSES/** -text

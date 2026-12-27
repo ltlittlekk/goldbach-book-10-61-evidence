@@ -1,0 +1,60 @@
+\section{Scope of the formal proofs}\label{sec:formal}
+The qualitative argument above is self-contained apart from Weyl's
+criterion. A separate Lean~4 development checks the negation of the
+universal assertion in the
+\href{https://github.com/google-deepmind/formal-conjectures/blob/3bc39c3ca064f803f3c959ece04039846e6b3b33/FormalConjectures/Books/BugeaudDistributionModuloOne/Problem10_61.lean}{formal statement of Problem~10.61}.
+The orbit starts with exponent one and the quantified intervals
+are closed. The table gives representative module names, omitting
+the common module path.
+
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}p{0.38\linewidth}p{0.58\linewidth}@{}}
+\toprule
+Mathematical step & Lean modules \\
+\midrule
+Trace and frequency reduction & \texttt{Base}, \texttt{Orbit}, \texttt{Frequency}, \texttt{FrequencyBounds}\\
+Density and first correction & \texttt{SeedPeriodKernel}, \texttt{SeedCorrect25}, \texttt{PellGrid}\\
+Uniform initial coefficients & \texttt{SeedBumpTailUniform}, \texttt{SeedMoments27}\\
+Finite interpolation & \texttt{ShiftBothChord}, \texttt{ShiftAssemble27}\\
+Positive consistent laws & \texttt{BlockPositive}, \texttt{BlockLaws}, \texttt{GroupBuild27}\\
+First long block & \texttt{GroupIntegral}, \texttt{GroupIntegralRelative}\\
+Uniform remainder & \texttt{GroupWeight27}, \texttt{GroupAtom27}, \texttt{PhaseModPacket}\\
+Mixtures and digit sequence & \texttt{FourPhase}, \texttt{JoinMix}, \texttt{Join}, \texttt{OrbitLaws}, \texttt{Finish}\\
+Choice of base & \texttt{PhaseCostLaws}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The formal proof replaces the periodic Fourier division in
+Lemma~\ref{lem:inverse} by finite averages of translates using
+Pell approximants. It estimates finite sums of derivatives pointwise.
+The two arguments use different smooth densities.
+For interpolation, Section~\ref{sec:interpolation} uses a linear
+estimate for \(\alpha^\ell>8m\). The formal construction in
+\texttt{ShiftAssemble27} uses a quadratic estimate for
+\(\alpha^\ell\ge 2m\), with a lower bound of \(9/16\) for the far
+product. Both yield the support radius \(51/110\) and the same
+exponent in the logarithmic bound.
+
+The local check used Lean~4.36.0 and mathlib at revision
+\texttt{fc4f59e577fe}. The Weyl criterion was adapted from
+\href{https://github.com/rwst/Pisot-Cantor-61/tree/a464f1cd3c8d14229a2f1d7881773987446d0df0}{Stephan's CC0 development}
+at revision \texttt{a464f1cd3c8d}.
+The original refutation entry uses \texttt{PhaseCost.exists\_laws}.
+The local axiom reports for the conclusions involve only
+\texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
+
+Public records dated 27 December 2026 contain
+\href{https://github.com/ltlittlekk/goldbach-book-10-61-evidence/blob/01baf67f97d6fab96a307727235969e17954a547/EVIDENCE-v1.json}{digests of earlier mathematical notes}
+and \href{https://github.com/ltlittlekk/goldbach-book-10-61-evidence/blob/ce2efce77d291c02fdb6b64b0764885ce944ed07/EVIDENCE-v2.json}{a digest manifest for the original Lean refutation}.
+A \href{https://github.com/ltlittlekk/goldbach-book-10-61-evidence/blob/91aeb19aca4cdb680d8f24cf9066b9de5a4fa4ae/EVIDENCE-v3.json}{third manifest}
+records the relocation of nine attribution and licence comments
+to follow the imports, with the proof unchanged. Goldbach accepted
+the refutation on 27 December 2026. Its
+\href{https://github.com/CGandGameEngineLearner/goldbach-proofs/commit/54162174da76d7c8eb5545c8cae47d3e819a8598}{public verification commit}
+contains all 106 files of the third version. The verdict covers the
+negation of the universal assertion. The stronger family quantifier
+in Theorem~\ref{thm:main} belongs to the mathematical argument of this note.
+No priority claim is intended.

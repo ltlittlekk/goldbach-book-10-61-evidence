@@ -1,0 +1,78 @@
+\section{The question and the result}\label{sec:intro}
+For \(\alpha>2\), put
+\[
+ C(\alpha)=\left\{(\alpha-1)\sum_{\ell\ge1}\varepsilon_\ell
+       \alpha^{-\ell}:\ \varepsilon_\ell\in\{0,1\}\right\}.
+\]
+This is the compact set obtained by retaining the two end intervals
+of relative length \(\alpha^{-1}\) at every step. A Pisot number is a
+real algebraic integer greater than one whose other conjugates lie in
+the open unit disc. A question of Mend\`es France~\cite{MF}, recorded in
+Bugeaud~\cite[Problem~10.61, p.~222]{Bugeaud}, asks if membership in
+\(C(\alpha)\) precludes uniform distribution of \((\xi\alpha^n)_{n\ge1}\)
+for every Pisot number \(\alpha>2\). For an integer base, the fractional
+parts stay in \(C(\alpha)\) and miss its middle gap. A nonzero conjugate
+allows digits arbitrarily far in the past to affect the fractional part.
+
+\begin{theorem}\label{thm:main}
+There is an absolute \(a_0\) with the following property. Let \(a,b\)
+be positive integers with \(a^2-2b^2=1\) and \(a\ge a_0\). For
+\(\alpha=(a+\sqrt{a^2+4b})/2\) there is a point
+\(\xi\in C(\alpha)\) such that, for every \(0\le u\le v\le1\),
+\[
+ \lim_{N\to\infty}\frac1N
+ \#\{1\le t\le N:\ \{\xi\alpha^t\}\in[u,v]\}=v-u .
+\]
+\end{theorem}
+
+The solutions \(a+b\sqrt2=(3+2\sqrt2)^h\), \(h\ge1\), give unbounded
+bases. The existence proof for the
+digit sequence uses successive finite choices.
+Write \(-q\) for the negative root, so that
+\[
+ \alpha=a+q,\qquad \alpha q=b,\qquad
+ q=1/\sqrt2+O(a^{-1}).
+\]
+Throughout the proof we can assume \(\alpha\ge100\) and
+\(0.70\le q\le0.72\). The polynomial is irreducible since a rational
+root of a monic integer quadratic would make both roots integers.
+In particular these are quadratic Pisot numbers of norm \(-b\), with
+\(b>1\). The theorem concerns the existence of a point for each base.
+It leaves open the classification of quadratic bases with this property.
+
+\paragraph{Related results.}
+Stephan~\cite[Theorem A(i) and Corollary 2.10]{Stephan}
+characterizes existence of such a point by the existence of an
+invariant probability on the two-sided binary shift with Lebesgue
+pushforward under a specified circle map. He attributes an earlier
+one-way reduction to Bertrand-Mathis~\cite[Theorem VII]{BM}.
+The sufficient condition for nonexistence in
+\cite[Theorem C(ii)]{Stephan} requires
+\((\log_2\alpha-1)(\log_2(\alpha/b)-1)>1\) in the present setting.
+Here its second factor is negative.
+
+A contemporaneous public manuscript by OpenAI Codex and
+C.~Davis~\cite{Davis} reports counterexamples for cubic Pisot numbers
+with two nonreal conjugates. Both constructions modify probabilities
+of finite paths to control Fourier coefficients of stationary laws.
+Our quadratic examples have a single real contracting conjugate.
+Its absolute value stays bounded away from one as the absolute norm
+of the base grows. We use the trace congruence modulo \(b\) to
+identify the frequencies to correct and the approximation
+\(a/b=\sqrt2+O(b^{-2})\) to bound the cost of each correction.
+
+\paragraph{Plan.}
+We first express the orbit in terms of a past state and a discounted
+future. The arithmetic reduction in Section~\ref{sec:states} determines
+which Fourier coefficients of their joint law have to vanish.
+Sections~\ref{sec:seed}--\ref{sec:blocks} construct a family of consistent
+finite laws. The initial law has an error of order \(\alpha^{-2}\).
+We change it by inserting signed blocks whose first and last digits
+allow cancellation at both ends of a word. The main estimate in
+Section~\ref{sec:response} shows that these insertions can change the
+coefficients independently to within a small fraction of a radius
+of order \(\alpha^{-1}\), uniformly over finite frequency sets.
+Section~\ref{sec:orbit} turns this estimate into a single point by
+finite mixing and concatenation. All constants implicit in \(\ll\)
+and \(O(\cdot)\) are uniform for sufficiently large \(a\), including
+in the frequency set and the word length, unless specified otherwise.

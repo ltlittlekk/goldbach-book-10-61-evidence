@@ -1,0 +1,82 @@
+\section{From finite mixtures to one infinite word}\label{sec:orbit}
+
+\begin{lemma}\label{lem:mix}
+Fix any sufficiently large base as in Theorem~\ref{thm:main}.
+Given \(E,L\) as in Proposition~\ref{prop:response} and any
+\(\epsilon>0\), there is a consistent family with
+\(\max_{i\in E}|\Phi_{L,i}|\le\epsilon\).
+\end{lemma}
+\begin{proof}
+Fix the lower bound on \(a\) one last time so that
+\(\|\Phi_L^0\|_W\le R/8\) and the right side of
+\eqref{eq:response} is at most \(R/8\). This is possible by
+\eqref{eq:seed} and \(R=\beta r\).
+Take one coordinate from each conjugate pair. At each such coordinate
+give \(W_i z_i\) one of the four values \(R,-R,\mathrm iR,-\mathrm iR\)
+and use conjugation at the other coordinate. For every vertex so
+obtained we have a consistent family whose coefficient vector is
+within \(R/4\) of that vertex in weighted norm.
+The convex hull of these vertices contains the symmetric ball of
+radius \(R/2\), since each planar diamond contains the corresponding
+disc and we may multiply the coordinate mixing weights.
+
+Start with the initial family. If the current coefficient vector
+is \(X\ne0\), put \(u=\|X\|_W\). By mixing the vertex families
+we obtain a vector \(Y\) within \(R/4\) of \(-RX/(2u)\). Mixing this
+family into the current one with weight \(2u/(R+2u)\) gives a vector
+of norm at most \(u/2\). At every step the same mixing weights are
+used for all lengths, preserving both deletions. Finitely many steps
+suffice.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Keep the base fixed. For each \(N\ge1\) factor the integers
+\(1\le |h|\le N\) as \(h=b^{j(h)}k\), \(b\nmid k\), and let \(E\)
+be the resulting set of pairs \((j(h),k)\). Let \(J=\max j(h)\).
+Choose \(L\) as in Lemma~\ref{lem:mix} with \(Nr^L\le1/N\), and
+use that lemma with \(\epsilon=1/N\). Lemma~\ref{lem:arithmetic}
+gives
+\[
+ |\Phi_{L+j(h)}(h,h)|\le 1/N,\qquad 1\le |h|\le N.
+\]
+Choose \(P\ge1\) with \(Nq^P\le1/N\) and a length \(Q\) so large
+that \((P+L+J+1)/Q\le1/N\). Take the word marginal \(\pi\) of
+\(\Pi_Q\). For each \(P\le t\le Q-L-J\), deletion at both ends
+shows that
+\[
+ \left|\int\ee\big(h(x_t+1/2+
+      T_{L+j(h)}(w_{t+1}\cdots w_{t+L+j(h)}))\big)
+          \dd\Pi_Q(x,w)\right|\le1/N.
+\]
+
+Place \(w\) anywhere in an infinite digit sequence.
+By \eqref{eq:trace} the actual exponential at its \(t\)-th position
+differs from the integrand by \(O(N(q^P+r^L))=O(1/N)\).
+Indeed the outside past gives a uniformly bounded initial state
+whose effect contracts by \(q^t\), and the unobserved future costs
+at most \(r^L\). This estimate holds for every compatible initial
+state and every surrounding sequence. It therefore holds after
+averaging the integrand over the conditional initial state for any
+word of positive probability.
+
+Approximate \(\pi\) by a rational probability vector on its support
+with sum of absolute errors at most \(1/N\). Concatenate the words
+in any order with multiplicities given by a common denominator.
+Call the resulting word \(W^{(N)}\). The preceding comparison, the
+approximation error, and the at most \(1/N\) fraction of boundary
+positions show that every occurrence of \(W^{(N)}\), in any context,
+has exponential averages \(O(1/N)\) for \(1\le|h|\le N\).
+
+Choose all these words first. Form one infinite sequence by repeating
+\(W^{(N)}\) a positive finite number of times in stage \(N\), so that
+the total length through this stage is at least
+\((N+1)^2(|W^{(N+1)}|+1)\). Along arbitrary prefixes the proportion
+of the last incomplete copy tends to zero. Every fixed collection of
+initial stages also has vanishing proportion. Thus for each fixed
+\(h\ne0\) the exponential average along the orbit tends to zero.
+By Weyl's criterion~\cite{Weyl} the point defined by these digits has
+the required property. A singleton has frequency zero by covering
+it with arbitrarily short arcs. Hence the conclusion includes closed
+and degenerate intervals, also when an endpoint represents zero
+modulo one.
+\end{proof}

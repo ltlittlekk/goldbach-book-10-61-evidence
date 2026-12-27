@@ -1,0 +1,223 @@
+\section{A law with a second-order error}\label{sec:seed}
+
+\subsection{Derivative estimates}
+For a smooth complex function on an interval \(J\), put
+\[
+ \norm{F}{H,J}=\sum_{\ell\ge0}
+   \frac{\sup_J |F^{(\ell)}|}{H^\ell(\ell!)^2}.
+\]
+Omit \(J\) for the real line or for a periodic function. Leibniz's
+formula gives submultiplicativity. Affine substitution with slope of
+modulus \(u>0\) changes the scale \(H\) to \(uH\). Increasing \(H\)
+reduces the norm and each fixed number of derivatives costs a factor
+depending on its order and \(H\) at scale \(2H\). Indeed
+\(2^{-\ell}((\ell+j)!/\ell!)^2\) is bounded for fixed \(j\).
+In particular
+\begin{equation}\label{eq:translation}
+ \norm{F(\cdot-z)-F}{2H}\ll_H |z|\norm F H .
+\end{equation}
+If \(|F|\ge\eta>0\) on \(J\) and \(\norm F{H,J}\le M\), increase the
+scale to \(S\ge H\) with \(MH/S\le\eta/2\). The positive-order part
+of the norm at scale \(S\) is then at most \(\eta/2\). Applying
+Leibniz's formula to \(F(1/F)=1\) up to any finite order and moving
+these terms to the left gives \(\norm{1/F}{S,J}\le2/\eta\).
+
+Compactly supported even probability densities of finite norm at some
+scale can be chosen on any interval \([-h,h]\), positive inside and
+decreasing on \([0,h]\). For example multiply the two translates
+\(\psi_0(h+x)\psi_0(h-x)\) and normalize, where
+\(\psi_0(x)=\exp(-1/x)\) for \(x>0\) and is zero otherwise.
+Cauchy's estimate on the disc of radius \(x/2\) bounds its derivatives
+by \(\ell!(2/x)^\ell\exp(-c_1/x)\le C^{\ell+1}(\ell!)^2\).
+
+Use \(\widehat F(z)=\int F(y)\ee(-zy)\dd y\). For functions with
+support in an interval of length \(D\), or on the circle with \(D=1\)
+and \(z\in\Z\), and \(0<\rho<1\),
+\begin{equation}\label{eq:gevrey}
+ \begin{split}
+ |\widehat F(z)|&\le \frac{D}{1-\rho^2}\norm F H
+                \exp(-2\rho\sqrt{2\pi |z|/H}),\\
+ \norm{\ee(z\,\cdot)}H&\le\exp(2\sqrt{2\pi |z|/H}).
+ \end{split}
+\end{equation}
+Put \(u=2\pi |z|/H\). Integration by parts and summation
+give \(|\widehat F(z)|\sum_{\ell\ge0}u^\ell/(\ell!)^2\le D\norm F H\).
+Apply Cauchy--Schwarz to the series for \(\exp(\rho\sqrt u)\).
+For the second bound use the square of the series for \(\exp(\sqrt u)\).
+
+\subsection{Transitions with a prescribed density}
+Let \(P_h v(x)=\sum_{\ell\in\Z}v(x+\ell h)\). For a compactly
+supported even density \(v\) satisfying \(P_dv=1/d,\ P_sv=1/s\), set
+\[
+ t(x)=\mathcal L v(x)=
+ \sum_{j\ge0}\{qv(c-qx+jd)-v(x-(j+1)s)\}.
+\]
+The sum is locally finite. Reflection and the two periodizations give
+\(t(x)+t(-x)=qP_dv(c-qx)-P_sv(x)+v(x)=v(x)\).
+Also \(t(x)-t(x-s)=qv(c-qx)-v(x-s)\), so
+\begin{equation}\label{eq:stationary}
+ t(x)+t(s-x)=qv(c-qx).
+\end{equation}
+When \(t\ge0\), take \(p_1=t/v,\ p_0=1-p_1\) where \(v>0\).
+The next state has density
+\(q^{-1}(t((c-y)/q)+t((c+y)/q))=v(y)\).
+Thus the initial density and the successive digit probabilities
+\(p_{w_h}(x_{h-1})\) define a consistent family.
+
+Put \(U_h=h^{-1}\ind_{[-h/2,h/2]}\), \(\gamma=1/25\),
+\(B=(1+d+s)/2,\ W=B+\gamma,\ W'=B+\gamma/2\). Take a density
+\(\psi\) as above on \([-\gamma,\gamma]\) and let
+\[
+ v_*=U_1*U_d*U_s*\psi .
+\]
+This density has all three periodizations \(P_hv_*=1/h\) for
+\(h=1,d,s\), is supported on \([-W,W]\) and is positive inside.
+It is nonincreasing for \(x\ge0\) since interval averaging preserves
+this property for even functions. In our range of \(q\),
+\[
+ 2<(W'-c)/q<(W-c)/q<2.51<W'<W<\min(3,c/(1-q)).
+\]
+\begin{lemma}\label{lem:transition}
+Let \(v=v_*+h\), where \(h\) is real-valued, even, smooth, supported on
+\([-W',W']\) and \(P_dh=P_sh=0\).
+If \(\|h\|_\infty\) is sufficiently small then \(v,\mathcal L v\ge0\)
+and \(p_0,p_1\) extend smoothly to probabilities on \(\R\).
+There are uniform \(\delta,\kappa>0\) with \(v\ge\delta\) and
+\(p_0,p_1\ge\kappa\) on \([-2,2]\). Suppose \(v,\wt v\) have bounded
+norm at a fixed scale and both perturbations satisfy the hypotheses
+above. At a sufficiently large fixed scale \(S\) one has
+\[
+ \norm{p_u(v)}S\ll 1,\qquad
+ \norm{p_u(v)-p_u(\wt v)}S\ll\norm{v-\wt v}S\quad (u=0,1).
+\]
+\end{lemma}
+\begin{proof}
+For \(y\ge0\), writing \(z=y+js\) in each summand, we have
+\begin{align*}
+ (\mathcal L v_*)(y)&=\sum_{j\ge0}\{v_*(z)-qv_*(c+qz)\},\\
+ (\mathcal L v_*)(-y)&=\sum_{j\ge0}\{qv_*(c+qz)-v_*(z+s)\}.
+\end{align*}
+The first sum is at least \((1-q)v_*(y)\) by monotonicity and
+\(W<c/(1-q)\). The second only needs comparison for
+\(z\le W-s\le0.54\). The convolution \(U_1*U_d*U_s\) at \(B-u\)
+is \(u^2/(2ds)\) for \(0\le u\le1\), by integrating over a simplex.
+Since \(B-c-qz-\gamma>1\) in this range and \(z+s\ge s\),
+\[
+ v_*(c+qz)\ge1/(2ds),\qquad v_*(z+s)\le0.54^2/(2ds).
+\]
+Thus the second sum is nonnegative and is strictly positive for
+\(0\le y<(W-c)/q\).
+
+Now \((\mathcal L h)(-y)=0\) for \(y>(W'-c)/q\), and reflection
+gives \((\mathcal L h)(y)=0\) for \(y>W'\).
+On the two remaining compact ranges the strict bounds just proved
+are uniform by continuity in \(q\). Only boundedly many terms occur
+there. This proves positivity for small perturbations and the stated
+lower bounds. The integral of \(v\) is one by periodization.
+For \(|x|>2.51\) we can put \(p_1(x)=\ind_{\{x>0\}}\), in agreement
+with the quotient wherever defined. On \([-W',W']\) the density has a
+uniform positive lower bound. Apply the reciprocal estimate there,
+use the bounded number of affine substitutions in \(\mathcal L\),
+and subtract the two quotients. The extension adds no positive-order
+derivatives, proving the claims.
+\end{proof}
+
+\subsection{Correcting the two-digit error}
+The next observation allows us to change the periodization modulo one
+while keeping both identities needed for \eqref{eq:stationary}.
+\begin{lemma}\label{lem:inverse}
+For a smooth even real function \(g\) on \(\R/\Z\) of mean zero there
+is an even real \(h=\mathcal Rg\) supported on \([-W',W']\) with
+\(P_dh=P_sh=0,\ P_1h=g\). At each fixed scale \(H\) one has
+\(\norm h S\ll_H\norm g H\) for some fixed \(S\) independent of \(a\).
+\end{lemma}
+\begin{proof}
+For \(k\ge1\), both \(kq\) and \(k/q\) are at distance \(\gg k^{-3}\)
+from \(\Z\). Indeed \(q,1/q\) differ from \(1/\sqrt 2,\sqrt2\)
+by \(O(a^{-1})\). For \(k\le c_2\sqrt a\) with \(c_2\) small, the
+difference-of-squares argument gives a lower bound \(\gg k^{-1}\).
+Otherwise \(a\ll k^2\). Taking the algebraic norm with \(m\) the
+corresponding nearest integer gives
+\[
+ |kq-m|\ge(k\alpha+|m|)^{-1},\qquad
+ |k-mq|\ge(k+|m|\alpha)^{-1}
+\]
+respectively, and \(m=O(k)\).
+
+Let \(\Delta_h F(x)=F(x-h/2)-F(x+h/2)\).
+Define a mean-zero periodic \(G\) by
+\[
+ \widehat G(k)=
+ \frac{\widehat g(k)}{-4\sin(\pi kd)\sin(\pi ks)}\qquad(k\ne0).
+\]
+The reciprocal multiplier is \(O(|k|^6)\). Integrating \(g\) by
+parts \(\ell+8\) times and summing absolutely gives
+\(\|G^{(\ell)}\|_\infty\ll\|g^{(\ell+8)}\|_\infty\) uniformly in
+\(\ell\). Thus \(\norm G{2H}\ll_H\norm g H\).
+Take \(\chi=U_1*\psi_1\) for an even smooth probability density of
+finite norm supported on \([-\gamma/2,\gamma/2]\). Then \(P_1\chi=1\).
+The function \(\mathcal Rg=\Delta_d\Delta_s(\chi G)\) has the required
+support and norm. Periodization at each difference step cancels the
+two translates, and \(P_1\mathcal Rg=\Delta_d\Delta_sG=g\).
+\end{proof}
+
+\begin{proposition}\label{prop:seed}
+For all sufficiently large \(a\) there is a single density \(v\)
+as in Lemma~\ref{lem:transition} with \(\norm v{H_0}\) and
+\(\norm{p_u}{H_0}\) bounded uniformly at a fixed \(H_0\).
+For its consistent family of single-digit transitions, denoted by
+a superscript \(0\), there is a fixed \(\tau_0>0\) such that
+\begin{equation}\label{eq:seed}
+ |\Phi^0_{L,i}|\ll r^2\exp(-\tau_0\sqrt{m_i})
+ \qquad(i\in\calI,\ L\ge2).
+\end{equation}
+\end{proposition}
+\begin{proof}
+Let \(F_{v,w}(x)=v(x)\prod_{h=1}^{|w|}p_{w_h}(v)(x_{h-1})\)
+and \(D_\ell(w)=\sum_{j=1}^{\ell} r^j(w_{j+1}-w_j)\).
+The periodized density of \(x+D_1\) is \(P_1 v+\mathcal E(v)\),
+where
+\[
+ \mathcal E(v)=P_1\sum_{|w|=2}
+      \{F_{v,w}(\cdot-D_1(w))-F_{v,w}\}.
+\]
+It is even by reflection of \(x\) and complementation of the digits.
+The error has mean zero. All supports before periodization lie in a
+fixed bounded interval. By Lemma~\ref{lem:transition} and
+\eqref{eq:translation} its norm at some fixed scale is \(O(r)\)
+for \(v=v_*\). Choose
+\[
+ v=v_*-\mathcal R\mathcal E(v_*).
+\]
+Lemma~\ref{lem:inverse} gives \(v-v_*=O(r)\) in norm at a fixed larger
+scale. Thus Lemma~\ref{lem:transition} applies. Subtracting the products
+for the four two-digit words gives a difference \(O(r)\) in norm.
+Applying \eqref{eq:translation} to those differences supplies another
+factor \(r\). Since \(P_1v_*=1\), we conclude that \(P_1v+\mathcal E(v)-1=
+\mathcal E(v)-\mathcal E(v_*)\) has norm \(O(r^2)\).
+
+For an integer \(k\ne0\) the phase from \(T_L\) can be evaluated at
+\(T_L-w_1=D_{L-1}-r^Lw_L\). To pass from \(D_1\) to \(D_{L-1}\)
+add each displacement in turn. For the \(\ell\)-th displacement the
+density increment is the periodization of
+\[
+ \sum_{|w|=\ell+1}
+ \{F_{v,w}(\cdot-D_\ell(w))-F_{v,w}(\cdot-D_{\ell-1}(w))\}.
+\]
+By the product bound the individual densities have norm at most
+\(C^{\ell+2}\) at a common scale, since all state maps have slope of
+modulus at most one. Hence the increment costs \(O(C_3^\ell r^\ell)\)
+at twice that scale. The final displacement costs \(O(C_3^L r^L)\).
+For large \(a\) these errors starting at \(\ell=2\) sum to \(O(r^2)\).
+Equation~\eqref{eq:gevrey} proves \eqref{eq:seed} when \(j=0\).
+
+For \(j\ge1\) sum the conditional phases \(\ee(\mu_i T_L)\) with
+their single-step probabilities. On increasing the length to \(\ell\)
+the increment has norm \(O(C_4^\ell |\mu_i|r^{\ell-1})\), by right
+deletion and \(|\ee(z)-1|\le2\pi|z|\). Multiply the sum by \(v\)
+and apply \eqref{eq:gevrey} on the line. This gives
+\(O((1+m_i)\exp(-c_3\sqrt{m_i}))\) for fixed \(c_3>0\). Since
+\(m_i\ge\alpha\), decreasing the rate absorbs both \(1+m_i\) and
+\(\alpha^2\). The choices of scale above involved only a fixed
+number of increases, independent of \(L\).
+\end{proof}

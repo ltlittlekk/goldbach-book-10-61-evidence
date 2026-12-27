@@ -1,0 +1,108 @@
+\section{Interpolation and the choice of lengths}\label{sec:interpolation}
+Fix a nonempty finite symmetric set \(E\subset\calI\).
+Write \(I=[-1/2,1/2]\), \(A=\log\alpha\), \(\zeta_i=\lambda_i/q\).
+We separate all the \(\zeta_i\) at once by finite linear combinations
+of translates of one smooth density.
+
+\begin{lemma}\label{lem:interpolate}
+At every sufficiently large fixed scale \(H\) there are functions
+\(J_i(y)=\ee(\zeta_i y)g_i(y)\), \(i\in E\), supported on
+\([-51/110,51/110]\), with
+\begin{equation}\label{eq:inter}
+ \widehat J_i(\zeta_t)=\ind_{\{i=t\}},\qquad
+ J_{\bar i}=\overline{J_i},\qquad
+ \norm{g_i}H\le G_i=C_5\exp\!\left(\frac{4\log^2(2+m_i)}A\right).
+\end{equation}
+Here \(C_5\) is independent of \(E\).
+\end{lemma}
+\begin{proof}
+Fix \(i=(j,k)\) and write \(m=m_i\), \(h_\ell=q/\alpha^\ell\),
+\(K=\max_{(p,u)\in E}|u|\), \(N=2K+1\).
+For each level \(\ell\) present in \(E\) construct a finite
+exponential sum \(B_\ell(z)=\sum_v w_v\ee(z t_v)\) with
+\(|t_v|\le h_\ell/2\). Its zeros must include
+\(z=\zeta_t-\zeta_i\) for \(t\ne i\) in that level.
+
+For level \(j\) use
+\[
+ B_\ell(z)=\frac1N\sum_{v=-K}^K
+   \ee\big((z+\eta)h_\ell v/N\big)
+\]
+with \(\eta=0\). Use the same formula with \(\eta=\zeta_i\) when
+\(\alpha^\ell>8m\). The required zeros follow in either case since
+\((z+\eta)h_\ell\) is a nonzero integer of absolute value at most
+\(2K\). The sum of absolute weights is one and \(B_j(0)=1\).
+For \(\alpha^\ell>8m\), the bound
+\(|B_\ell(0)-1|\le\pi m/(2\alpha^\ell)\) follows from
+\(4K(K+1)<N^2\). The sum of these errors is at most
+\(\pi/(16(1-r))<1/2\), so the product of these factors at zero
+has modulus greater than \(1/2\).
+
+For each remaining \(\ell\ne j\) take
+\[
+ B_\ell(z)=\ee(-zh_\ell/2)\big(1-\ee((z+\zeta_i)h_\ell)\big).
+\]
+This has the required zeros and costs two in absolute weights.
+We claim that \(|B_\ell(0)|\ge m^{-2}\).
+Write \(D=\alpha^\ell\) and take a nearest integer \(u\) to
+\(\lambda_i/D\). If \(u=0\), then \(2m\le D\le8m\), so
+\(D\ge100\) and \(m\ge100/8\). The chord has length at least \(1/2\).
+Otherwise \(D\le2m\) and \(|u|D\le2m\).
+The algebraic integer \(X=\lambda_i-uD\) is nonzero, since equality
+would make \(\alpha^{|j-\ell|}\) rational. Its conjugate
+\(X'=\mu_i-u(-q)^\ell\) satisfies \(D|X'|\le2m^2+2m\le4m^2\).
+Thus \(|XX'|\ge1\) gives \(|\lambda_i/D-u|\ge1/(4m^2)\),
+as desired by the elementary chord bound.
+
+Write \(\prod_\ell B_\ell(z)=\sum_v w_v\ee(z t_v)\) using new
+weights and shifts, and \(M=\sum_v w_v\ne0\).
+There are at most \(\log(8m)/A\) levels of the last kind, since
+level \(j\) is excluded. Consequently
+\[
+ |t_v|\le\frac{q}{2(1-r)}\le\frac4{11},\qquad
+ \frac{\sum_v|w_v|}{|M|}\le 2(2m^2)^{\log(8m)/A}
+       \le 2\exp(4\log^2(2+m)/A).
+\]
+The last estimate uses the arithmetic--geometric mean inequality for
+\(\log(2m^2)\) and \(\log(8m)\), followed by \(4m^{3/2}\le(m+2)^2\).
+Indeed, for \(m>0\) the ratio \((m+2)^2/(4m^{3/2})\) has its minimum
+\(\smash{8/(3\sqrt6)}>1\) at \(m=6\).
+Take \(g_i(y)=M^{-1}\sum_v w_v\varphi(y+t_v)\), where \(\varphi\)
+is a smooth real probability density of finite norm supported on
+\([-1/10,1/10]\). Its transform is \(\widehat\varphi(z)\prod B_\ell(z)/M\).
+Negating \(k\) conjugates the weights. This proves the lemma with
+\(C_5=2\norm\varphi H\).
+\end{proof}
+
+\subsection{Weights and lengths}
+Choose \(\tau>0\) with \(\tau\le\tau_0\) once and for all, sufficiently
+small that \(H=7\pi/\tau^2\) accommodates the norms in
+Proposition~\ref{prop:seed}, \(1/v\) on \([-2,2]\) and
+Lemma~\ref{lem:interpolate}. Set
+\[
+ H_T=\frac{19\pi}{2\tau^2},\qquad H_+=\frac{13\pi}{\tau^2},\qquad
+ qH_+\le H_T,\quad qH_T\le H.
+\]
+Define
+\begin{equation}\label{eq:length}
+ s_i=\frac{\tau\sqrt{m_i}}{128},\qquad
+ W_i=\exp(128s_i),\qquad n_i=1+\lfloor s_i/A\rfloor .
+\end{equation}
+By \eqref{eq:gevrey}, \(\norm{J_i}{H_+}\le G_i\exp(124s_i)\).
+Two useful estimates uniform in \(E\) are
+\begin{equation}\label{eq:cost}
+ \sum_{i\in E}m_i^{-2}\le8,\qquad
+ m_i^5 G_i\le U\exp(\sqrt{s_i}/4).
+\end{equation}
+Indeed, sum \(2\sum_{k\ge1} k^{-2}\) over levels with weights
+\(\alpha^{-2j}\). The second bound follows with fixed \(U\) because
+\(A\ge4\) and \(\sqrt{s_i}\) grows as a positive multiple of
+\(m_i^{1/4}\). Finally
+\begin{equation}\label{eq:scale}
+ \alpha^{n_i}\le\alpha\exp(s_i),\qquad
+ |\mu_i| r^{n_i}\le m_i\sqrt r\exp(-s_i/2)\le1/4
+\end{equation}
+for all sufficiently large \(a\). For the latter use
+\(A n_i\ge\max(A,s_i)\) and boundedness of
+\(m_i\exp(-s_i/2)\). The frequency-dependent length gives both a
+small last-digit phase and, later, a small variation of its tail.

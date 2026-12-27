@@ -1,0 +1,74 @@
+\section{Signed blocks and positive probabilities}\label{sec:blocks}
+For each \(n\ge1\) take a real smooth function \(h_n\) supported in
+\(\operatorname{int} I\), only finitely many of them nonzero. Put
+\(C_0=2/\kappa\), taking \(\kappa\le1\), and require
+\begin{equation}\label{eq:small}
+ \sum_{n\ge1} C_0^n\norm{h_n}{H_+}\le\kappa\delta/2 .
+\end{equation}
+At a state \(x\) a single digit \(u\) has weight \(p_u(x)\).
+The only longer blocks allowed have a first bit \(u\), a string of
+\(n-1\) ones and a final bit \(w\). They have weight
+\begin{equation}\label{eq:block}
+ Q_n(x;u1^{n-1}w)=(-1)^{u+w}\frac q{v(x)}h_n(f_u(x)).
+\end{equation}
+Take this to be zero off the inverse image of \(I\).
+On that inverse image \(|x|\le(c+1/2)/q<2\), so the quotient is
+well defined. For a word \(w\) let \(F(x;w)\) be the sum over all
+partitions of \(w\) into such consecutive blocks of the product of
+their weights. Use the state immediately before each block in its
+weight, updating the state one digit at a time throughout. The empty
+word has weight one.
+
+\begin{lemma}\label{lem:positive}
+For every \(x\) the quantities \(F(x;w)\) at length \(L\) are
+probabilities. The joint densities
+\(\dd\Pi_L(x,w)=v(x)F(x;w)\dd x\) form a consistent family.
+Moreover the conditional sums
+\[
+ B_D(x;\nu)=\sum_{|w|=D} F(x;w)\ee(\nu T_D(w))
+\]
+satisfy
+\begin{equation}\label{eq:tail}
+ \norm{B_D(\cdot;\nu)-1}{H_T}\ll |\nu|
+\end{equation}
+for all \(D\ge0,\ \nu\in\R\).
+\end{lemma}
+\begin{proof}
+Summing over the final digit gives right deletion. A last singleton
+uses \(p_0+p_1=1\) and the two endings of a longer block cancel.
+For left deletion, a first singleton uses \eqref{eq:stationary}.
+In the other case change variables to \(y=f_u(x)\). The Jacobian
+and initial density cancel the factor \(q/v(x)\) in \eqref{eq:block}.
+Both preimages are available on \(I\) and everything following the
+first digit depends only on \(y\) and the remaining digits. The two
+first-bit signs therefore cancel. The support bound on \(v\) gives
+the required initial range.
+
+For positivity, every single-digit probability along a nonzero long
+block is at least \(\kappa\). This holds for the first bit by the
+inverse-image bound, and for the rest since \(f_1\) preserves
+\([-1/2,5/4]\supset I\). If any single-digit probability along a word
+vanishes then every partition has weight zero. Otherwise divide the
+partition sum for each prefix of length \(\ell\) by the product of
+its single-digit probabilities and call the quotient \(Z_\ell\).
+Grouping by the last block gives \(Z_0=1\) and
+\[
+ Z_\ell=Z_{\ell-1}+
+ \sum_{1\le n<\ell}\omega_{n,\ell}Z_{\ell-n-1},\qquad
+ |\omega_{n,\ell}|\le\delta^{-1}\kappa^{-n-1}\|h_n\|_\infty .
+\]
+Assuming \(Z_j\ge Z_{j-1}/2\) up to \(\ell-1\), the error is bounded
+by \(Z_{\ell-1}\sum_n 2^n|\omega_{n,\ell}|\le Z_{\ell-1}/2\)
+by \eqref{eq:small}. This proves the induction. Right deletion now
+gives total mass one for each starting state.
+
+For \eqref{eq:tail}, the norm of any block weight at scale \(H_T\)
+is bounded by a fixed constant. Indeed \(qH_+\le H_T\) and the
+quotient is only used on the indicated inverse image, with a smooth
+zero extension. Each state map contracts and the number of partitions
+at length \(\ell\) is at most \(2^\ell\). Thus
+\(\norm{F(\cdot;w)}{H_T}\le C^\ell\). By right deletion the difference
+\(B_\ell-B_{\ell-1}\) costs at most
+\(2\pi|\nu|r^{\ell-1}(2C)^\ell\). Sum from \(\ell=1\), using
+\(B_0=1\) and increasing the lower bound on \(a\) if necessary.
+\end{proof}

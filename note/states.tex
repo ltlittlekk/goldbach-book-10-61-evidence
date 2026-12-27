@@ -1,0 +1,77 @@
+\section{Consistent laws and the frequency reduction}\label{sec:states}
+Put \(r=\alpha^{-1}\), \(d=1+q\), \(c=d/2\), \(s=d/q\) and
+\(\ee(z)=\exp(2\pi iz)\). For a bit \(u\) set
+\[
+ f_u(x)=-qx+d(u-1/2).
+\]
+For a word \(w=w_1\cdots w_L\), let \(x_0=x\), \(x_h=f_{w_h}(x_{h-1})\)
+and \(T_L(w)=(1-r)\sum_{h=1}^L r^{h-1}w_h\), with \(T_0=0\).
+For an infinite digit sequence giving \(\xi\in C(\alpha)\), pad the
+sequence on the left by zeros. The numbers
+\(U_j=\alpha^j+(-q)^j\) are integers by their second-order recurrence.
+Since \((\alpha-1)\alpha^j=U_{j+1}-U_j+d(-q)^j\), we get
+\begin{equation}\label{eq:trace}
+ \xi\alpha^t\equiv \tfrac12+Y_t+
+ (1-r)\sum_{h\ge1} r^{h-1}\varepsilon_{t+h}\pmod1,\qquad
+ Y_t=d\sum_{h\ge0}(-q)^h\varepsilon_{t-h}-\tfrac12 .
+\end{equation}
+In particular \(Y_{t+1}=f_{\varepsilon_{t+1}}(Y_t)\).
+
+We work with probability measures \(\Pi_L\) on
+\(\R\times\{0,1\}^L\) for all \(L\ge0\). We call the family
+\emph{consistent} if both deleting the final digit and sending
+\((x,w)\) to \((f_{w_1}(x),w_2\cdots w_L)\) give \(\Pi_{L-1}\)
+whenever \(L\ge1\). We require the initial coordinate to lie in
+\([-3,3]\). Write
+\[
+ \Phi_L(\lambda,\mu)=\int \ee(\lambda x+\mu T_L(w))\dd\Pi_L(x,w).
+\]
+If \(\lambda s+\mu(1-r)\in\Z\), substitution of \(x=(d(w_1-1/2)-x_1)/q\)
+and left deletion give
+\begin{equation}\label{eq:delete}
+ \Phi_L(\lambda,\mu)=\ee(-\lambda s/2)
+        \Phi_{L-1}(-\lambda/q,r\mu).
+\end{equation}
+
+Define
+\begin{align*}
+ \calI&=\{(j,k):j\in\Z_{\ge0},\ k\in\Z,\ b\nmid k\},&
+ \bar i&=(j,-k)\quad\text{for }i=(j,k),\\
+ \lambda_i&=(-\alpha)^j k,&
+ \mu_i&=q^j k,\qquad m_i=|\lambda_i|.
+\end{align*}
+Here \(k\ne0\) and \(m_i^{-1}\le|\mu_i|\le m_i\) since
+\(m_i|\mu_i|=b^j k^2\). Distinct indices have distinct \(\lambda_i\)
+since no positive power of \(\alpha\) equals its conjugate.
+Write \(\Phi_{L,i}=\Phi_L(\lambda_i,\mu_i)\).
+
+\begin{lemma}\label{lem:arithmetic}
+For \(i=(j,k)\in\calI\) and \(h=b^j k\) we have
+\[
+ |\Phi_{L+j}(h,h)|=|\Phi_{L,i}|.
+\]
+The coefficient \(\theta_i=\lambda_i s+\mu_i(1-r)\) satisfies
+\begin{equation}\label{eq:chord}
+ |1-\ee(\theta_i)|\gg m_i^{-1}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Put \(R_j=(-\alpha)^j+q^j\). Then \(R_0=2,\ R_1=-a\) and
+\(R_{j+2}=-aR_{j+1}+bR_j\). After \(p\le j\) steps the frequency
+pair is \(b^{j-p}k((-\alpha)^p,q^p)\), and the coefficient of the
+next bit is \(b^{j-p}k(R_p-R_{p+1}/b)\). It is integral for \(p<j\).
+This proves the first assertion by \eqref{eq:delete}. At \(p=j\)
+it is nonintegral because \(R_{j+1}\equiv(-a)^{j+1}\pmod b\) and
+\(\gcd(a,b)=1\). The resulting chord is at least \(4/b\), which
+suffices for \(j\ge1\) and for \(|k|\ge c_0 b\), where \(c_0>0\)
+is a fixed small constant. In the remaining case
+\(\theta_i=(2+a/b)k\). Taking the difference of the squares of
+\(\sqrt2 k\) and its nearest integer gives
+\(\operatorname{dist}(\sqrt2 k,\Z)\gg |k|^{-1}\).
+The error \(O(|k|/b^2)\) is absorbed by decreasing \(c_0\).
+\end{proof}
+
+Our goal is thus to make \(\Phi_{L,i}\) small simultaneously for any
+finite \(E\subset\calI\) closed under \(i\mapsto\bar i\). We only
+need \(L\) sufficiently large in terms of \(E\). The base will have
+been fixed before \(E\) is specified.
