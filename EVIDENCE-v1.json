@@ -1,0 +1,23 @@
+{
+  "claim": "refute",
+  "files": [
+    {
+      "alias": "manuscript-001",
+      "bytes": 11456,
+      "sha256": "6b436a16bba31fc4a6f84c037a47318c560af52b9e5a17f90a520b2333a81ea1"
+    },
+    {
+      "alias": "manuscript-002",
+      "bytes": 28896,
+      "sha256": "426586addc7c9eeff0b57f476b1230dbaea8dd722fd0fbf217356e9df16535df"
+    },
+    {
+      "alias": "manuscript-003",
+      "bytes": 8094,
+      "sha256": "144cad3f4da470fab2e63ab1aa5b96b535ed7be761159ba326369ba23fbecdc1"
+    }
+  ],
+  "format": "goldbach-book-evidence-v1",
+  "statement_utf8_sha256": "7f8a0b231360c70f5d370aa6011922158be9d35df0e5702318f2317f25c3a271",
+  "task_id": "L-book-problems-book-152-problem-10-61"
+}
